@@ -1,0 +1,30 @@
+server:
+  port: 8080
+
+eureka:
+  instance:
+    hostname: localhost
+  client:
+    register-with-eureka: false
+    fetch-registry: false
+    service-url:
+      defaultZone: http://${eureka.instance.hostname}:${server.port}
+
+spring:
+  application:
+    name: gateway
+  cloud:
+    gateway:
+      discovery:
+        locator:
+          enabled: true
+      routes:
+        - id: users
+          uri: http://localhost:7001
+          predicates:
+            - Path=/api/v1/auth/**, /api/v1/user/**
+
+management:
+  tracing:
+    sampling:
+      probability: 1.0
